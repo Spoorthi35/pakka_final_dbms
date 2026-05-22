@@ -1,0 +1,7 @@
+subject_code,question_text,module_number,part_group,sub_part,marks,difficulty_level,co_mapping,po_mapping,rbt_level
+CS301,Define a Database Management System. Explain the advantages of DBMS over traditional file systems.,1,1,a,7,Easy,CO1,PO1,L1
+CS301,Explain the three-level architecture of DBMS with a suitable diagram.,1,1,b,7,Medium,CO1,PO1,L2
+CS301,Differentiate between data independence and data abstraction.,1,1,c,6,Medium,CO1,PO1,L2
+CS301,Draw an ER diagram for a University Database with Student Course Instructor Department.,1,2,a,7,Medium,CO2,PO2,L2
+CS301,Explain Entity Attribute and Relationship in ER modeling with examples.,1,2,b,7,Easy,CO2,PO1,L2
+CS301,Define Candidate Key Primary Key Foreign Key and Super Key with examples.,1,2,c,6,Medium,CO2,PO2,L2

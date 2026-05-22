@@ -1,0 +1,68 @@
+                  BANGALORE INSTITUTE OF TECHNOLOGY                   
+                 K. R. ROAD, V. V. PURA, BENGALURU-04                 
+                  I Internal Test-2025-26 (ODD SEM)                   
+                       COMMON FOR ALL BRANCHES                        
+
+COURSE (CODE): Database Management Systems (CS301)
+DATE & TIME: 22-05-2026 & 11.15 AM to 12.45 PM
+SEM: 3 SEM    MAX MARKS: 30
+USN: ___________________________________________________________
+
+Note: Answer any one full question from each PART
+======================================================================
+
+PART A (Module - I)
+--------------------------------------------------
+1 a) List and explain different types of database users with examples.
+    Marks: 4  CO: CO1  RBT: L2
+1 b) Explain data models: hierarchical network and relational.
+    Marks: 4  CO: CO1  RBT: L1
+1 c) Explain the three-level architecture of DBMS with a suitable diagram.
+    Marks: 2  CO: CO1  RBT: L2
+
+                        OR                        
+
+2 a) Define a Database Management System. Explain the advantages of DBMS over traditional file systems.
+    Marks: 4  CO: CO1  RBT: L2
+2 b) Discuss the role and responsibilities of a Database Administrator.
+    Marks: 4  CO: CO1  RBT: L2
+2 c) Differentiate between data independence and data abstraction.
+    Marks: 2  CO: CO1  RBT: L2
+
+PART B (Module - II)
+--------------------------------------------------
+3 a) Explain Entity, Attribute, and Relationship in ER modeling with examples.
+    Marks: 4  CO: CO2  RBT: L2
+3 b) Define Candidate Key, Primary Key, Foreign Key, and Super Key with examples.
+    Marks: 4  CO: CO2  RBT: L2
+3 c) Convert the given ER diagram into relational schema and identify functional dependencies.
+    Marks: 2  CO: CO2  RBT: L2
+
+                        OR                        
+
+4 a) Explain weak entity sets and partial keys with a suitable example.
+    Marks: 4  CO: CO2  RBT: L2
+4 b) Discuss integrity constraints in relational databases.
+    Marks: 4  CO: CO2  RBT: L2
+4 c) Draw an ER diagram for a University Database with Student, Course, Instructor, Department.
+    Marks: 2  CO: CO2  RBT: L2
+
+PART C (Module - III)
+--------------------------------------------------
+5 a) Explain subqueries. Write examples of correlated and non-correlated subqueries.
+    Marks: 4  CO: CO3  RBT: L2
+5 b) Explain indexing and B-tree structure in databases.
+    Marks: 4  CO: CO3  RBT: L3
+5 c) Write SQL queries using aggregate functions with GROUP BY and HAVING clauses.
+    Marks: 2  CO: CO3  RBT: L2
+
+                        OR                        
+
+6 a) Define views in SQL. Explain advantages and limitations of views.
+    Marks: 4  CO: CO3  RBT: L2
+6 b) Write SQL queries to: Create a table, Insert data, Update records, Delete records.
+    Marks: 4  CO: CO3  RBT: L2
+6 c) Explain JOIN operations in SQL: INNER, LEFT, RIGHT, FULL JOIN with examples.
+    Marks: 2  CO: CO3  RBT: L2
+
+Course Co-ordinator    Module Co-ordinator    IQAC    Programme Co-ordinator

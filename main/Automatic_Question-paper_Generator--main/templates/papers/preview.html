@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Preview Paper{% endblock %}
+{% block page_title %}Preview Generated Paper{% endblock %}
+
+{% block content %}
+<div class="card dashboard-card mb-4">
+    <div class="card-body py-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <h6 class="mb-1"><i class="bi bi-download me-2"></i>Download Question Paper</h6>
+                <small class="text-muted">Choose PDF, Word (.docx), or plain text</small>
+            </div>
+            <div class="btn-group">
+                <a href="{{ url_for('papers.preview_download', format='pdf') }}" class="btn btn-danger">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>PDF
+                </a>
+                <a href="{{ url_for('papers.preview_download', format='docx') }}" class="btn btn-primary">
+                    <i class="bi bi-file-earmark-word me-1"></i>Word
+                </a>
+                <a href="{{ url_for('papers.preview_download', format='txt') }}" class="btn btn-secondary">
+                    <i class="bi bi-file-earmark-text me-1"></i>Text
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert {% if preview.success %}alert-success{% else %}alert-warning{% endif %} d-flex align-items-center mb-4">
+    <i class="bi {% if preview.success %}bi-check-circle-fill{% else %}bi-exclamation-triangle-fill{% endif %} me-2 fs-4"></i>
+    <div><strong>{{ preview.message }}</strong></div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card stat-card-primary">
+            <div class="stat-icon"><i class="bi bi-book"></i></div>
+            <div class="stat-info">
+                <h3>{{ preview.subject_name }}</h3>
+                <p>Subject</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-card-success">
+            <div class="stat-icon"><i class="bi bi-calculator"></i></div>
+            <div class="stat-info">
+                <h3>{{ preview.achieved_marks }}/{{ preview.total_marks }}</h3>
+                <p>Marks (one per PART)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-card-info">
+            <div class="stat-icon"><i class="bi bi-list-ol"></i></div>
+            <div class="stat-info">
+                <h3>{{ preview.questions|length }}</h3>
+                <p>Sub-questions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-card-warning">
+            <div class="stat-icon"><i class="bi bi-journal-text"></i></div>
+            <div class="stat-info">
+                <h3>{{ preview.modules|length }}</h3>
+                <p>Modules (PARTs)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Structured preview -->
+<div class="card dashboard-card mb-4">
+    <div class="card-header">
+        <h5><i class="bi bi-eye me-2"></i>Paper Structure Preview</h5>
+        <small class="text-muted">Answer any one full question from each PART</small>
+    </div>
+    <div class="card-body paper-structure-preview">
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm paper-grid-table mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:8%">Q.No.</th>
+                        <th>Questions</th>
+                        <th style="width:8%">Marks</th>
+                        <th style="width:8%">CO's</th>
+                        <th style="width:6%">RBT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for part in structure.parts %}
+                    <tr class="table-secondary">
+                        <td colspan="5"><strong>{{ part.part_name }}</strong></td>
+                    </tr>
+                    {% for group in part.groups %}
+                    {% for sq in group.sub_questions %}
+                    <tr>
+                        <td class="fw-bold">
+                            {% if loop.first %}{{ group.main_question_num }} {{ sq.sub_part }}){% else %}&nbsp;&nbsp;&nbsp;{{ sq.sub_part }}){% endif %}
+                        </td>
+                        <td>{{ sq.question_text }}</td>
+                        <td class="text-center">{{ sq.marks }}</td>
+                        <td class="text-center">{{ sq.co_mapping }}</td>
+                        <td class="text-center">{{ sq.rbt_level }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% if not loop.last %}
+                    <tr class="or-row">
+                        <td colspan="5" class="text-center fw-bold py-2">OR</td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Save Form -->
+<div class="card dashboard-card">
+    <div class="card-header">
+        <h5><i class="bi bi-save me-2"></i>Save Paper — Enter Exam Details</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('papers.save_paper') }}" id="savePaperForm">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="course_name" class="form-label">Course Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="course_name" id="course_name"
+                           value="{{ preview.subject_name }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="course_code" class="form-label">Course Code</label>
+                    <input type="text" class="form-control" name="course_code" id="course_code"
+                           value="{{ preview.subject_code }}" placeholder="e.g. BEAB407">
+                </div>
+                <div class="col-md-4">
+                    <label for="exam_date" class="form-label">Exam Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" name="exam_date" id="exam_date" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="exam_time" class="form-label">Exam Time <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="exam_time" id="exam_time"
+                           placeholder="e.g. 11.15 AM to 12.45 PM" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="max_marks" class="form-label">Max Marks <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" name="max_marks" id="max_marks"
+                           value="{{ preview.achieved_marks or preview.total_marks }}" min="1" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="semester_label" class="form-label">Semester</label>
+                    <input type="text" class="form-control" name="semester_label" id="semester_label"
+                           value="{{ preview.semester }} SEM" placeholder="e.g. IV SEM">
+                </div>
+                <div class="col-md-6">
+                    <label for="exam_type" class="form-label">Exam Type</label>
+                    <select class="form-select" name="exam_type" id="exam_type" required>
+                        <option value="Internal Assessment 1">Internal Assessment 1</option>
+                        <option value="Internal Assessment 2">Internal Assessment 2</option>
+                        <option value="Internal Assessment 3">Internal Assessment 3</option>
+                        <option value="Supplementary">Supplementary</option>
+                        <option value="Practice Test">Practice Test</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions mt-4">
+                <a href="{{ url_for('papers.generate') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Regenerate
+                </a>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-save me-2"></i>Save Paper
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+                  BANGALORE INSTITUTE OF TECHNOLOGY                   
+                 K. R. ROAD, V. V. PURA, BENGALURU-04                 
+                  I Internal Test-2025-26 (ODD SEM)                   
+                       COMMON FOR ALL BRANCHES                        
+
+COURSE (CODE): DBMS (CS301)
+DATE & TIME: 30-04-2026 & 11.15 AM to 12.45 PM
+SEM: III SEM    MAX MARKS: 50
+USN: ___________________________________________________________
+
+Note: Answer any one full question from each PART
+======================================================================
+
+PART A (Module - I)
+--------------------------------------------------
+1 a) Differentiate between data independence and data abstraction.
+    Marks: 5  CO: CO1  RBT: L2
+1 b) Explain the three-level architecture of DBMS with a suitable diagram.
+    Marks: 10  CO: CO1  RBT: L2
+1 c) List and explain different types of database users with examples.
+    Marks: 5  CO: CO1  RBT: L2
+
+                        OR                        
+
+2 a) Define a Database Management System. Explain the advantages of DBMS over traditional file systems.
+    Marks: 5  CO: CO1  RBT: L2
+2 b) Explain data models: hierarchical network and relational.
+    Marks: 5  CO: CO1  RBT: L1
+2 c) Discuss the role and responsibilities of a Database Administrator.
+    Marks: 5  CO: CO1  RBT: L2
+
+Course Co-ordinator    Module Co-ordinator    IQAC    Programme Co-ordinator
